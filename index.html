@@ -22,8 +22,8 @@
       --danger-red: #ef4444;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; padding-bottom: 20px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; padding-bottom: 24px; }
 
     /* HEADER PRINCIPAL */
     header {
@@ -33,6 +33,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
     .header-brand { display: flex; align-items: center; gap: 0.85rem; }
     .header-logo-icon {
@@ -46,7 +48,7 @@
     .header-title p span { color: #f59e0b; font-weight: 700; }
     .badge-fgv { background: rgba(37, 99, 235, 0.3); border: 1px solid #3b82f6; color: #93c5fd; font-size: 0.65rem; padding: 2px 7px; border-radius: 4px; font-weight: 700; }
 
-    .header-user-nav { display: flex; align-items: center; gap: 1rem; }
+    .header-user-nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
     .user-profile-card {
       background: var(--input-bg); border: 1px solid var(--card-border); padding: 0.35rem 0.85rem;
       border-radius: 8px; display: flex; align-items: center; gap: 0.7rem;
@@ -81,14 +83,14 @@
     .form-label { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: #94a3b8; margin-bottom: 0.4rem; letter-spacing: 0.5px; }
     .form-input, .form-select {
       width: 100%; padding: 0.8rem; background: var(--input-bg); border: 1px solid var(--card-border);
-      border-radius: 8px; color: white; font-size: 0.92rem; outline: none; transition: border 0.2s;
+      border-radius: 8px; color: white; font-size: 0.92rem; outline: none; transition: border 0.2s; cursor: pointer;
     }
     .form-input:focus, .form-select:focus { border-color: var(--accent-blue); }
 
     /* ÁREA DE FOTO OACI FUNCIONAL */
     .oaci-upload-box {
       background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 8px;
-      padding: 0.85rem 1rem; display: flex; align-items: center; gap: 1.25rem; margin-bottom: 0.5rem;
+      padding: 0.85rem 1rem; display: flex; align-items: center; gap: 1.25rem; margin-bottom: 0.5rem; flex-wrap: wrap;
     }
     .oaci-preview {
       width: 56px; height: 56px; background: #0f172a; border: 1px dashed #334155; border-radius: 6px;
@@ -96,16 +98,23 @@
       overflow: hidden; flex-shrink: 0; position: relative;
     }
     .oaci-preview img { width: 100%; height: 100%; object-fit: cover; }
-    .oaci-actions { display: flex; flex-direction: column; gap: 0.3rem; }
+    .oaci-actions { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oaci-btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
     .btn-upload-photo {
       background: #1e293b; border: 1px solid #334155; color: white; padding: 0.45rem 0.85rem;
       border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content;
     }
     .btn-upload-photo:hover { background: #334155; }
+    .btn-remove-photo {
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5;
+      padding: 0.42rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-remove-photo:hover { background: rgba(239, 68, 68, 0.25); }
     .oaci-status { font-size: 0.75rem; color: var(--text-muted); }
     .oaci-status span { color: var(--success-green); font-weight: 700; }
 
     .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 1.1rem; }
+    @media (max-width: 600px) { .mode-grid { grid-template-columns: 1fr; } }
     .mode-card {
       background: var(--input-bg); border: 2px solid var(--card-border); border-radius: 10px;
       padding: 0.9rem; cursor: pointer; transition: all 0.2s; position: relative;
@@ -133,8 +142,10 @@
     .block-header-card {
       background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px;
       padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;
+      flex-wrap: wrap; gap: 1rem;
     }
-    .tag-block { background: var(--primary-blue); color: white; font-size: 0.75rem; font-weight: 800; padding: 0.35rem 0.75rem; border-radius: 6px; text-transform: uppercase; }
+    .tag-block { background: var(--primary-blue); color: white; font-size: 0.75rem; font-weight: 800; padding: 0.35rem 0.75rem; border-radius: 6px; text-transform: uppercase; display: inline-block; }
+    .tag-sub { background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.35); color: #93c5fd; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 6px; display: inline-block; margin-left: 0.5rem; }
     .timer-card { background: #000; border: 1px solid #27272a; padding: 0.4rem 0.9rem; border-radius: 8px; text-align: right; }
     .timer-card .time { font-size: 1.25rem; font-weight: 800; color: var(--warning-yellow); font-family: monospace; }
 
@@ -155,6 +166,73 @@
     .q-map-btn.current { border: 2px solid white; color: white; }
     .q-map-btn.answered { background: var(--primary-blue); color: white; border-color: var(--primary-blue); }
 
+    /* REVISÃO DE GABARITO DO BLOCO */
+    .review-top-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .review-actions-row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+    .btn-retry-wrong {
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d;
+      padding: 0.72rem 1.05rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-retry-wrong:hover { background: rgba(245, 158, 11, 0.24); }
+
+    .review-summary-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.25rem;
+    }
+    @media (max-width: 720px) { .review-summary-grid { grid-template-columns: 1fr; } }
+    .review-stat-box {
+      background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 10px;
+      padding: 1rem; text-align: center;
+    }
+    .review-stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+    .review-stat-val { font-size: 1.45rem; font-weight: 800; margin-top: 0.25rem; }
+
+    .block-progress-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1rem;
+    }
+    @media (max-width: 720px) { .block-progress-strip { grid-template-columns: 1fr; } }
+    .block-pill {
+      background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 8px;
+      padding: 0.75rem 0.9rem; font-size: 0.8rem;
+    }
+    .block-pill-title { font-weight: 700; color: white; margin-bottom: 0.2rem; }
+    .block-pill-sub { color: var(--text-muted); font-size: 0.75rem; }
+
+    .banca-final-banner {
+      background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 10px;
+      padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; font-size: 0.86rem; line-height: 1.45;
+    }
+
+    .filter-controls { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.25rem; }
+    .filter-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text-muted);
+      padding: 0.45rem 0.85rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary-blue); border-color: var(--primary-blue); color: white; }
+
+    .review-item {
+      background: var(--input-bg); border: 1px solid var(--card-border); border-left: 4px solid var(--card-border);
+      border-radius: 10px; padding: 1rem 1.15rem; margin-bottom: 0.85rem;
+    }
+    .review-item.is-correct { border-left-color: var(--success-green); }
+    .review-item.is-wrong { border-left-color: var(--danger-red); }
+    .review-item-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      margin-bottom: 0.5rem; font-size: 0.8rem; font-weight: 700;
+    }
+    .status-badge-ok { color: var(--success-green); }
+    .status-badge-err { color: var(--danger-red); }
+    .review-q-text { font-size: 0.95rem; color: white; font-weight: 500; margin-bottom: 0.65rem; line-height: 1.45; }
+    .review-answers { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .review-answers strong { color: var(--text-main); }
+    .review-explanation {
+      background: rgba(15, 23, 42, 0.75); border-radius: 6px; padding: 0.65rem 0.8rem;
+      font-size: 0.82rem; color: #cbd5e1; line-height: 1.4;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -172,7 +250,7 @@
 
     <div class="header-user-nav">
       <div class="user-profile-card">
-        <div class="avatar-circle" id="userAvatar">OA</div>
+        <div class="avatar-circle" id="userAvatar">AL</div>
         <div class="user-info">
           <div class="name" id="dispUserName">allan</div>
           <div class="canac" id="dispUserCANAC">CANAC: 123456</div>
@@ -180,8 +258,8 @@
       </div>
 
       <div class="nav-tabs">
-        <button id="tabBtnSimulado" class="tab-btn active" onclick="switchMainTab('simulado')">📑 Simulado</button>
-        <button id="tabBtnDesempenho" class="tab-btn" onclick="switchMainTab('desempenho')">📈 Desempenho</button>
+        <button id="tabBtnSimulado" type="button" class="tab-btn active" onclick="switchMainTab('simulado')">📑 Simulado</button>
+        <button id="tabBtnDesempenho" type="button" class="tab-btn" onclick="switchMainTab('desempenho')">📈 Desempenho</button>
       </div>
     </div>
   </header>
@@ -190,7 +268,7 @@
 
     <!-- TELA 1: IDENTIFICAÇÃO E CONFIGURAÇÃO -->
     <div id="screenSetup" class="setup-grid">
-      
+
       <!-- CARD PRINCIPAL DE IDENTIFICAÇÃO DO CANDIDATO -->
       <div class="card card-identificacao">
         <div class="card-header-identifica">
@@ -203,13 +281,13 @@
 
         <div class="form-group">
           <label class="form-label">NOME COMPLETO DO CANDIDATO *</label>
-          <input type="text" id="inputNome" class="form-input" value="allan" placeholder="Ex: Roberto Carlos da Silva" oninput="updateUserHeader()">
+          <input type="text" id="inputNome" class="form-input" value="allan" placeholder="Ex: Roberto Carlos da Silva" oninput="handleProfileInput()">
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
           <div class="form-group">
             <label class="form-label">CÓDIGO CANAC (6 DÍGITOS) *</label>
-            <input type="text" id="inputCANAC" class="form-input" value="123456" maxlength="6" placeholder="Ex: 123456" oninput="updateUserHeader()">
+            <input type="text" id="inputCANAC" class="form-input" value="123456" maxlength="6" placeholder="Ex: 123456" oninput="handleProfileInput()">
           </div>
           <div class="form-group">
             <label class="form-label">CIAC HOMOLOGADO *</label>
@@ -226,8 +304,11 @@
             <div class="oaci-preview" id="oaciPreviewBox">OACI Foto</div>
             <div class="oaci-actions">
               <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event)">
-              <button class="btn-upload-photo" onclick="document.getElementById('photoInput').click()">📷 Carregar Foto do Aluno</button>
-              <div class="oaci-status" id="oaciStatusText">Sistema SACI: <span>✔ Foto Validada OACI</span></div>
+              <div class="oaci-btn-row">
+                <button type="button" class="btn-upload-photo" onclick="document.getElementById('photoInput').click()">📷 Carregar Foto do Aluno</button>
+                <button id="btnRemovePhoto" type="button" class="btn-remove-photo hidden" onclick="removeUserPhoto()">Remover Foto</button>
+              </div>
+              <div class="oaci-status" id="oaciStatusText">Sistema SACI: <span>✔ Dados Salvos no Navegador</span></div>
             </div>
           </div>
         </div>
@@ -238,16 +319,16 @@
           <div class="mode-grid">
             <div id="modeCardProva" class="mode-card active" onclick="setExamMode('prova')">
               <h4>Modo Prova Real ⏱️</h4>
-              <p>30 min por bloco, cronômetro regressivo e sem gabarito prévio.</p>
+              <p>30 min por bloco, cronômetro regressivo e revisão ao final do bloco.</p>
             </div>
             <div id="modeCardEstudo" class="mode-card" onclick="setExamMode('estudo')">
               <h4>Modo Estudo 🎓</h4>
-              <p>Feedback e explicação do gabarito imediatamente a cada resposta.</p>
+              <p>Feedback imediato a cada questão e revisão completa ao enviar o bloco.</p>
             </div>
           </div>
         </div>
 
-        <button class="btn-start-banca" onclick="startFullBanca()">
+        <button type="button" class="btn-start-banca" onclick="startFullBanca()">
           ► INICIAR BANCA COMPLETA (60 QUESTÕES RANDOMIZADAS)
         </button>
       </div>
@@ -280,9 +361,9 @@
 
         <div class="card">
           <h3 style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; letter-spacing: 0.5px;">TREINAR MATÉRIA ESPECÍFICA</h3>
-          <button class="btn-block-train" onclick="startSingleBlock(1)"><span>⚙️ Treinar Apenas Bloco 1</span> ➔</button>
-          <button class="btn-block-train" onclick="startSingleBlock(2)"><span>⚖️ Treinar Apenas Bloco 2</span> ➔</button>
-          <button class="btn-block-train" onclick="startSingleBlock(3)"><span>🔧 Treinar Apenas Bloco 3</span> ➔</button>
+          <button type="button" class="btn-block-train" onclick="startSingleBlock(1)"><span>⚙️ Treinar Apenas Bloco 1</span> ➔</button>
+          <button type="button" class="btn-block-train" onclick="startSingleBlock(2)"><span>⚖️ Treinar Apenas Bloco 2</span> ➔</button>
+          <button type="button" class="btn-block-train" onclick="startSingleBlock(3)"><span>🔧 Treinar Apenas Bloco 3</span> ➔</button>
         </div>
       </div>
 
@@ -293,7 +374,8 @@
       <div class="block-header-card">
         <div>
           <span class="tag-block" id="blockBadge">BLOCO 1 DE 3</span>
-          <h2 id="blockTitleText" style="font-size: 1.1rem; margin-top: 0.25rem;">Bloco 1: Ciências Naturais, Matemática & Física</h2>
+          <span class="tag-sub" id="qSubmatterTag">Submatéria</span>
+          <h2 id="blockTitleText" style="font-size: 1.1rem; margin-top: 0.35rem;">Bloco 1: Ciências Naturais, Matemática & Física</h2>
         </div>
         <div class="timer-card">
           <div style="font-size: 0.65rem; color: var(--text-muted); font-weight: 700;">TEMPO DO BLOCO</div>
@@ -312,9 +394,14 @@
             <div id="studyFeedbackBox" class="hidden" style="background: #1e293b; border-left: 4px solid var(--primary-blue); padding: 1rem; border-radius: 6px; font-size: 0.88rem; margin-top: 1rem;"></div>
           </div>
 
-          <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--card-border); padding-top: 1.25rem; margin-top: 1.5rem;">
-            <button class="form-input" style="width: auto; padding: 0.6rem 1.2rem; background: #1e293b;" onclick="prevQuestion()">Anterior</button>
-            <button class="form-input" style="width: auto; padding: 0.6rem 1.2rem; background: var(--primary-blue);" onclick="nextQuestion()">Próxima</button>
+          <div>
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--card-border); padding-top: 1.15rem; margin-top: 1.25rem;">
+              <button type="button" class="form-input" style="width: auto; padding: 0.6rem 1.2rem; background: #1e293b;" onclick="prevQuestion()">Anterior</button>
+              <button type="button" class="form-input" style="width: auto; padding: 0.6rem 1.2rem; background: var(--primary-blue);" onclick="nextQuestion()">Próxima</button>
+            </div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.65rem; text-align: center;">
+              Atalhos: <strong>A–D</strong> ou <strong>1–4</strong> para marcar • <strong>← / →</strong> para navegar
+            </div>
           </div>
         </div>
 
@@ -323,15 +410,68 @@
             <h4 style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem;">MAPA DE QUESTÕES</h4>
             <div class="q-map-grid" id="qMapGrid"></div>
           </div>
-          <button class="btn-start-banca" style="background: var(--success-green);" onclick="finishBlock()">Submeter Bloco Atual</button>
+          <button type="button" class="btn-start-banca" style="background: var(--success-green);" onclick="finishBlock()">Submeter Bloco Atual</button>
         </div>
       </div>
     </div>
 
+    <!-- TELA 2B: REVISÃO DE GABARITO DO MÓDULO / BLOCO -->
+    <div id="screenBlockReview" class="card hidden">
+      <div class="review-top-bar">
+        <div>
+          <span class="tag-block" id="reviewBlockTag">REVISÃO DO BLOCO 1</span>
+          <h2 id="reviewBlockTitle" style="font-size: 1.2rem; margin-top: 0.35rem;">Gabarito Comentado do Módulo</h2>
+        </div>
+        <div class="review-actions-row">
+          <button id="btnRetryWrong" type="button" class="btn-retry-wrong hidden" onclick="retryWrongQuestions()">
+            🔁 Refazer Questões Erradas
+          </button>
+          <button id="btnContinueAfterReview" type="button" class="btn-start-banca" style="width: auto; padding: 0.75rem 1.35rem;" onclick="continueFromReview()">
+            Avançar para Próximo Bloco ➔
+          </button>
+        </div>
+      </div>
+
+      <div class="review-summary-grid">
+        <div class="review-stat-box">
+          <div class="review-stat-label">Acertos no Bloco</div>
+          <div class="review-stat-val" id="revScoreText" style="color: var(--accent-blue);">0/20</div>
+        </div>
+        <div class="review-stat-box">
+          <div class="review-stat-label">Aproveitamento</div>
+          <div class="review-stat-val" id="revPercentText" style="color: white;">0%</div>
+        </div>
+        <div class="review-stat-box">
+          <div class="review-stat-label">Critério Mínimo (70%)</div>
+          <div class="review-stat-val" id="revStatusText">—</div>
+        </div>
+      </div>
+
+      <div id="bancaProgressContainer" class="block-progress-strip hidden"></div>
+      <div id="bancaFinalBanner" class="banca-final-banner hidden"></div>
+
+      <div class="filter-controls">
+        <div class="filter-pills">
+          <button id="filterAll" type="button" class="filter-btn active" onclick="setReviewFilter('all')">Todas</button>
+          <button id="filterWrong" type="button" class="filter-btn" onclick="setReviewFilter('wrong')">Erradas / Em Branco</button>
+          <button id="filterCorrect" type="button" class="filter-btn" onclick="setReviewFilter('correct')">Acertos</button>
+        </div>
+
+        <select id="submatterFilterSelect" class="form-select" style="width: auto; min-width: 220px; padding: 0.45rem 0.75rem; font-size: 0.82rem;" onchange="setSubmatterFilter(this.value)">
+          <option value="all">Todas as submatérias</option>
+        </select>
+      </div>
+
+      <div id="reviewQuestionsList"></div>
+    </div>
+
     <!-- TELA 3: PAINEL DE DESEMPENHO -->
     <div id="screenDesempenho" class="card hidden">
-      <h2>Painel Geral de Desempenho do Candidato</h2>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Acompanhamento das avaliações registradas por CANAC.</p>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+        <h2>Painel Geral de Desempenho do Candidato</h2>
+        <button type="button" class="form-input" style="width: auto; padding: 0.45rem 0.9rem; font-size: 0.8rem; background: #1e293b;" onclick="clearHistory()">Limpar Histórico</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Acompanhamento das avaliações registradas por CANAC (mínimo de 14/20 por bloco).</p>
 
       <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
         <div style="background: var(--input-bg); border: 1px solid var(--card-border); padding: 1rem; border-radius: 8px; text-align: center;">
@@ -349,37 +489,58 @@
       </div>
 
       <h3 style="font-size: 0.95rem; margin-bottom: 0.75rem;">Histórico de Tentativas</h3>
-      <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
-        <thead>
-          <tr style="border-bottom: 2px solid var(--card-border); color: var(--text-muted);">
-            <th style="padding: 0.6rem;">Data/Hora</th>
-            <th style="padding: 0.6rem;">Módulo / Bloco</th>
-            <th style="padding: 0.6rem;">Acertos</th>
-            <th style="padding: 0.6rem;">Resultado</th>
-          </tr>
-        </thead>
-        <tbody id="dashHistoryBody"></tbody>
-      </table>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--card-border); color: var(--text-muted);">
+              <th style="padding: 0.6rem;">Data/Hora</th>
+              <th style="padding: 0.6rem;">Módulo / Bloco</th>
+              <th style="padding: 0.6rem;">Acertos</th>
+              <th style="padding: 0.6rem;">Resultado</th>
+            </tr>
+          </thead>
+          <tbody id="dashHistoryBody"></tbody>
+        </table>
+      </div>
     </div>
 
   </div>
 
   <script>
+    const STORAGE_KEYS = {
+      name: 'anac_user_name',
+      canac: 'anac_user_canac',
+      photo: 'anac_user_photo',
+      history: 'anac_history'
+    };
+
     const questionDatabase = {
       1: [
-        { id: 101, text: "Uma alavanca na qual o ponto de apoio (fulcro) situa-se entre a aplicação da força potente e a força resistente é classificada como:", options: ["Binária", "Interfixa", "Interpotente", "Inter-resistente"], correct: 1, explanation: "Alavancas interfixas possuem o ponto de apoio situado entre a força potente e a força resistente." },
-        { id: 102, text: "Qual é a unidade de medida de força no Sistema Internacional (SI)?", options: ["Joule", "Newton", "Watt", "Pascal"], correct: 1, explanation: "No SI, a unidade oficial de força é o Newton (N)." }
+        { id: 101, submateria: "Física", text: "Uma alavanca na qual o ponto de apoio (fulcro) situa-se entre a aplicação da força potente e a força resistente é classificada como:", options: ["Binária", "Interfixa", "Interpotente", "Inter-resistente"], correct: 1, explanation: "Alavancas interfixas possuem o ponto de apoio situado entre a força potente e a força resistente." },
+        { id: 102, submateria: "Física", text: "Qual é a unidade de medida de força no Sistema Internacional (SI)?", options: ["Joule", "Newton", "Watt", "Pascal"], correct: 1, explanation: "No SI, a unidade oficial de força é o Newton (N)." },
+        { id: 103, submateria: "Eletricidade Básica", text: "De acordo com a Lei de Ohm, em um circuito puramente resistivo, se a tensão aumenta e a resistência permanece constante, a corrente elétrica:", options: ["Diminui", "Aumenta proporcionalmente", "Permanece zero", "Torna-se alternada"], correct: 1, explanation: "Pela fórmula I = V / R, a corrente é diretamente proporcional à tensão quando R é constante." },
+        { id: 104, submateria: "Matemática", text: "Um motor consome 18 litros de combustível em 45 minutos de operação contínua. Mantendo a mesma taxa, quanto consumirá em 1 hora e 30 minutos?", options: ["27 litros", "36 litros", "30 litros", "42 litros"], correct: 1, explanation: "1 hora e 30 minutos equivalem a 90 minutos, o dobro de 45 minutos; portanto, o consumo dobra para 36 litros." },
+        { id: 105, submateria: "Metrologia", text: "Qual instrumento oferece maior resolução linear para medir o diâmetro externo de um eixo usinado com precisão de centésimos de milímetro?", options: ["Régua graduada", "Trena metálica", "Micrômetro externo", "Esquadro de aço"], correct: 2, explanation: "O micrômetro externo é indicado para medições de precisão na ordem de centésimos (ou milésimos) de milímetro." },
+        { id: 106, submateria: "Química", text: "Qual transformação de estado físico ocorre quando um sólido passa diretamente para o estado gasoso sem passar pelo estado líquido?", options: ["Fusão", "Sublimação", "Condensação", "Vaporização"], correct: 1, explanation: "A passagem direta do estado sólido para o gasoso denomina-se sublimação." }
       ],
       2: [
-        { id: 201, text: "De acordo com o RBAC 65, qual é a validade da licença de Mecânico de Manutenção Aeronáutica (MMA)?", options: ["2 anos", "5 anos", "Indeterminada", "10 anos"], correct: 2, explanation: "A licença ANAC possui caráter permanente (validade indeterminada)." }
+        { id: 201, submateria: "Regulamentação (RBAC 65)", text: "De acordo com o RBAC 65, qual é a validade da licença de Mecânico de Manutenção Aeronáutica (MMA)?", options: ["2 anos", "5 anos", "Indeterminada", "10 anos"], correct: 2, explanation: "A licença ANAC possui caráter permanente (validade indeterminada), sujeita às regras de habilitação e exercício." },
+        { id: 202, submateria: "SGSO", text: "Qual componente do SGSO trata da identificação de perigos e do gerenciamento dos riscos à segurança operacional?", options: ["Política de Segurança", "Gerenciamento de Riscos (SRM)", "Garantia da Segurança", "Promoção da Segurança"], correct: 1, explanation: "O gerenciamento de riscos (Safety Risk Management - SRM) envolve identificação de perigos e análise/mitigação de riscos." },
+        { id: 203, submateria: "Fatores Humanos", text: "O ato de assumir que uma verificação ou tarefa já foi concluída apenas porque costuma ser feita no dia a dia relaciona-se a qual fator humano?", options: ["Complacência", "Pressão temporal", "Fadiga aguda", "Desorientação espacial"], correct: 0, explanation: "A complacência ocorre quando a familiaridade com a rotina reduz o nível de atenção e verificação rigorosa." },
+        { id: 204, submateria: "CBA / Legislação", text: "No Brasil, qual é a lei que estabelece o ordenamento jurídico básico da aviação civil?", options: ["Código Brasileiro de Aeronáutica (CBA)", "Código de Defesa do Consumidor", "Consolidação das Leis do Trabalho", "Código de Trânsito Brasileiro"], correct: 0, explanation: "O Código Brasileiro de Aeronáutica (Lei nº 7.565/1986) rege a aviação civil no país." },
+        { id: 205, submateria: "SGSO", text: "Qual atividade pertence principalmente à Garantia da Segurança Operacional dentro do SGSO?", options: ["Monitoramento contínuo e auditorias", "Emissão de passaporte técnico", "Pintura de matrícula na fuselagem", "Abastecimento de combustível"], correct: 0, explanation: "A garantia da segurança acompanha o desempenho operacional por meio de monitoramento, inspeções e auditorias." }
       ],
       3: [
-        { id: 301, text: "Qual ferramenta é apropriada para medir a folga interna entre anéis de pistão?", options: ["Micrômetro", "Calibre de folga (sinta)", "Paquímetro", "Relógio comparador"], correct: 1, explanation: "O calibre de folga é projetado para medições de folgas ajustadas." }
+        { id: 301, submateria: "Práticas de Manutenção", text: "Qual ferramenta é apropriada para medir a folga interna entre anéis de pistão?", options: ["Micrômetro", "Calibre de folga (sinta)", "Paquímetro", "Relógio comparador"], correct: 1, explanation: "O calibre de folga (lâminas calibradas) é projetado para medir folgas estreitas e ajustadas." },
+        { id: 302, submateria: "Corrosão e Materiais", text: "Qual tipo de corrosão ocorre ao longo dos contornos de grão de uma liga metálica, frequentemente por tratamento térmico inadequado?", options: ["Corrosão galvânica", "Corrosão intergranular", "Corrosão por esfoliação", "Corrosão uniforme"], correct: 1, explanation: "A corrosão intergranular ataca preferencialmente os contornos de grão do metal." },
+        { id: 303, submateria: "Tubulações e Conexões", text: "Em linhas de fluidos aeronáuticos, qual é o propósito de deixar uma pequena folga ou curvatura de alívio antes de conexões fixas?", options: ["Aumentar o peso estrutural", "Absorver dilatação térmica e vibração", "Bloquear o fluxo de retorno", "Substituir braçadeiras"], correct: 1, explanation: "Curvaturas de alívio e fixação adequada reduzem tensões mecânicas causadas por vibração e dilatação térmica." },
+        { id: 304, submateria: "Peso e Balanceamento", text: "No cálculo de peso e balanceamento de aeronave, o momento de um componente é obtido por:", options: ["Peso multiplicado pelo braço", "Peso dividido pelo braço", "Braço subtraído do peso", "Momento dividido pela massa"], correct: 0, explanation: "O momento é o produto do peso (ou massa, conforme o referencial) pelo braço em relação ao datum." },
+        { id: 305, submateria: "Inglês Técnico", text: "Em manuais técnicos aeronáuticos em inglês, o termo 'torque wrench' refere-se a:", options: ["Torquímetro", "Alicate de corte", "Chave de fenda", "Esmerilhadeira"], correct: 0, explanation: "'Torque wrench' é o torquímetro utilizado para aplicar aperto com torque controlado." }
       ]
     };
 
     let selectedMode = 'prova';
-    let examType = 'banca';
+    let examType = 'banca'; // 'banca', 'bloco', ou 'revisao_erros'
     let currentBlock = 1;
     let questions = [];
     let currentQIndex = 0;
@@ -387,36 +548,78 @@
     let timerInterval = null;
     let timeLeft = 1800;
 
+    let lastReviewData = null;
+    let currentReviewFilter = 'all';
+    let currentSubmatterFilter = 'all';
+    let bancaResults = {};
+
     window.onload = function() {
-      const savedPhoto = localStorage.getItem('anac_user_photo');
-      if (savedPhoto) {
-        applyUserPhoto(savedPhoto);
-      }
+      loadSavedProfile();
       updateUserHeader();
       loadDashboard();
     };
 
-    function handlePhotoUpload(event) {
-      const file = event.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const base64Image = e.target.result;
-          localStorage.setItem('anac_user_photo', base64Image);
-          applyUserPhoto(base64Image);
-        };
-        reader.readAsDataURL(file);
+    function loadSavedProfile() {
+      const savedName = localStorage.getItem(STORAGE_KEYS.name);
+      const savedCanac = localStorage.getItem(STORAGE_KEYS.canac);
+      const savedPhoto = localStorage.getItem(STORAGE_KEYS.photo);
+
+      if (savedName !== null) {
+        document.getElementById('inputNome').value = savedName;
+      }
+      if (savedCanac !== null) {
+        document.getElementById('inputCANAC').value = savedCanac;
+      }
+      if (savedPhoto) {
+        applyUserPhoto(savedPhoto);
+      } else {
+        toggleRemovePhotoButton(false);
       }
     }
 
+    function handleProfileInput() {
+      const nome = document.getElementById('inputNome').value;
+      const canac = document.getElementById('inputCANAC').value.replace(/\D/g, '').slice(0, 6);
+      document.getElementById('inputCANAC').value = canac;
+
+      localStorage.setItem(STORAGE_KEYS.name, nome);
+      localStorage.setItem(STORAGE_KEYS.canac, canac);
+      updateUserHeader();
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const base64Image = e.target.result;
+        localStorage.setItem(STORAGE_KEYS.photo, base64Image);
+        applyUserPhoto(base64Image);
+      };
+      reader.readAsDataURL(file);
+    }
+
     function applyUserPhoto(imgSrc) {
-      // Atualiza a prévia do formulário
       const previewBox = document.getElementById('oaciPreviewBox');
       previewBox.innerHTML = `<img src="${imgSrc}" alt="Foto OACI">`;
-      
-      // Atualiza o avatar no topo direito do header
+
       const avatarCircle = document.getElementById('userAvatar');
       avatarCircle.innerHTML = `<img src="${imgSrc}" alt="Avatar">`;
+
+      toggleRemovePhotoButton(true);
+    }
+
+    function removeUserPhoto() {
+      localStorage.removeItem(STORAGE_KEYS.photo);
+      document.getElementById('photoInput').value = '';
+      document.getElementById('oaciPreviewBox').innerHTML = 'OACI Foto';
+      toggleRemovePhotoButton(false);
+      updateUserHeader();
+    }
+
+    function toggleRemovePhotoButton(hasPhoto) {
+      document.getElementById('btnRemovePhoto').classList.toggle('hidden', !hasPhoto);
     }
 
     function setExamMode(mode) {
@@ -430,9 +633,8 @@
       const canac = document.getElementById('inputCANAC').value.trim() || '123456';
       document.getElementById('dispUserName').innerText = nome;
       document.getElementById('dispUserCANAC').innerText = `CANAC: ${canac}`;
-      
-      // Se não houver foto personalizada carregada, exibe as iniciais no avatar
-      if (!localStorage.getItem('anac_user_photo')) {
+
+      if (!localStorage.getItem(STORAGE_KEYS.photo)) {
         document.getElementById('userAvatar').innerText = nome.substring(0, 2).toUpperCase();
       }
     }
@@ -440,36 +642,120 @@
     function switchMainTab(tab) {
       document.getElementById('tabBtnSimulado').classList.toggle('active', tab === 'simulado');
       document.getElementById('tabBtnDesempenho').classList.toggle('active', tab === 'desempenho');
-      
-      document.getElementById('screenSetup').classList.toggle('hidden', tab !== 'simulado' || questions.length > 0);
-      document.getElementById('screenExam').classList.toggle('hidden', tab !== 'simulado' || questions.length === 0);
-      document.getElementById('screenDesempenho').classList.toggle('hidden', tab !== 'desempenho');
 
-      if (tab === 'desempenho') loadDashboard();
+      if (tab === 'desempenho') {
+        document.getElementById('screenSetup').classList.add('hidden');
+        document.getElementById('screenExam').classList.add('hidden');
+        document.getElementById('screenBlockReview').classList.add('hidden');
+        document.getElementById('screenDesempenho').classList.remove('hidden');
+        loadDashboard();
+        return;
+      }
+
+      document.getElementById('screenDesempenho').classList.add('hidden');
+      if (lastReviewData !== null) {
+        document.getElementById('screenSetup').classList.add('hidden');
+        document.getElementById('screenExam').classList.add('hidden');
+        document.getElementById('screenBlockReview').classList.remove('hidden');
+      } else if (questions.length > 0) {
+        document.getElementById('screenSetup').classList.add('hidden');
+        document.getElementById('screenBlockReview').classList.add('hidden');
+        document.getElementById('screenExam').classList.remove('hidden');
+      } else {
+        document.getElementById('screenExam').classList.add('hidden');
+        document.getElementById('screenBlockReview').classList.add('hidden');
+        document.getElementById('screenSetup').classList.remove('hidden');
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildShuffledQuestion(rawQ) {
+      const indexedOptions = rawQ.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === rawQ.correct
+      }));
+      const shuffledOptions = shuffleArray(indexedOptions);
+      const newCorrectIndex = shuffledOptions.findIndex(opt => opt.isCorrect);
+
+      return {
+        id: rawQ.id,
+        submateria: rawQ.submateria || 'Geral',
+        text: rawQ.text,
+        options: shuffledOptions.map(opt => opt.text),
+        correct: newCorrectIndex,
+        explanation: rawQ.explanation
+      };
     }
 
     function startFullBanca() {
-      updateUserHeader();
+      handleProfileInput();
       examType = 'banca';
       currentBlock = 1;
-      initExamSession();
+      bancaResults = {};
+      lastReviewData = null;
+      initExamSession(20);
     }
 
     function startSingleBlock(bNum) {
-      updateUserHeader();
+      handleProfileInput();
       examType = 'bloco';
       currentBlock = bNum;
-      initExamSession();
+      bancaResults = {};
+      lastReviewData = null;
+      initExamSession(20);
     }
 
-    function initExamSession() {
+    function retryWrongQuestions() {
+      if (!lastReviewData) return;
+      const wrongItems = lastReviewData.items.filter(item => !item.isCorrect);
+      if (wrongItems.length === 0) return;
+
+      handleProfileInput();
+      examType = 'revisao_erros';
+      currentBlock = lastReviewData.blockNumber;
+      lastReviewData = null;
       userAnswers = {};
       currentQIndex = 0;
-      let pool = [...(questionDatabase[currentBlock] || questionDatabase[1])];
-      while (pool.length < 20) pool = pool.concat(pool);
-      questions = pool.slice(0, 20).sort(() => Math.random() - 0.5);
+
+      questions = shuffleArray(wrongItems).map(item => buildShuffledQuestion({
+        id: item.id,
+        submateria: item.submateria,
+        text: item.text,
+        options: item.options,
+        correct: item.correct,
+        explanation: item.explanation
+      }));
 
       document.getElementById('screenSetup').classList.add('hidden');
+      document.getElementById('screenDesempenho').classList.add('hidden');
+      document.getElementById('screenBlockReview').classList.add('hidden');
+      document.getElementById('screenExam').classList.remove('hidden');
+
+      startTimer();
+      renderQuestion();
+    }
+
+    function initExamSession(targetCount) {
+      userAnswers = {};
+      currentQIndex = 0;
+      const sourcePool = questionDatabase[currentBlock] || questionDatabase[1];
+      let expanded = [];
+      while (expanded.length < targetCount) {
+        expanded = expanded.concat(shuffleArray(sourcePool));
+      }
+      questions = expanded.slice(0, targetCount).map(buildShuffledQuestion);
+
+      document.getElementById('screenSetup').classList.add('hidden');
+      document.getElementById('screenDesempenho').classList.add('hidden');
+      document.getElementById('screenBlockReview').classList.add('hidden');
       document.getElementById('screenExam').classList.remove('hidden');
 
       startTimer();
@@ -486,6 +772,7 @@
         return;
       }
 
+      timerElem.innerText = "30:00";
       timerInterval = setInterval(() => {
         timeLeft--;
         const min = Math.floor(timeLeft / 60);
@@ -493,19 +780,23 @@
         timerElem.innerText = `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
         if (timeLeft <= 0) {
           clearInterval(timerInterval);
-          finishBlock();
+          finishBlock(true);
         }
       }, 1000);
     }
 
     function renderQuestion() {
       const q = questions[currentQIndex];
-      
+
       if (examType === 'banca') {
         document.getElementById('blockBadge').innerText = `BLOCO ${currentBlock} DE 3`;
+      } else if (examType === 'revisao_erros') {
+        document.getElementById('blockBadge').innerText = `REFAZER ERROS • BLOCO ${currentBlock}`;
       } else {
         document.getElementById('blockBadge').innerText = `BLOCO INDIVIDUAL ${currentBlock}`;
       }
+
+      document.getElementById('qSubmatterTag').innerText = q.submateria;
       document.getElementById('blockTitleText').innerText = getBlockFullName(currentBlock);
 
       document.getElementById('qCurrentIndex').innerText = currentQIndex + 1;
@@ -556,6 +847,7 @@
       grid.innerHTML = '';
       questions.forEach((_, idx) => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'q-map-btn';
         if (idx === currentQIndex) btn.classList.add('current');
         if (userAnswers[idx] !== undefined) btn.classList.add('answered');
@@ -568,61 +860,293 @@
     function prevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderQuestion(); } }
     function nextQuestion() { if (currentQIndex < questions.length - 1) { currentQIndex++; renderQuestion(); } }
 
-    function finishBlock() {
+    function finishBlock(forceSubmit) {
+      const total = questions.length;
+      const unansweredCount = questions.filter((_, idx) => userAnswers[idx] === undefined).length;
+
+      if (!forceSubmit && selectedMode === 'prova' && unansweredCount > 0) {
+        const confirmed = confirm(
+          `Há ${unansweredCount} questão(ões) sem resposta neste bloco. Deseja submeter mesmo assim?`
+        );
+        if (!confirmed) return;
+      }
+
       clearInterval(timerInterval);
       let score = 0;
-      questions.forEach((q, idx) => { if (userAnswers[idx] === q.correct) score++; });
+      const items = questions.map((q, idx) => {
+        const selected = userAnswers[idx];
+        const isCorrect = selected === q.correct;
+        if (isCorrect) score++;
+        return {
+          id: q.id,
+          number: idx + 1,
+          submateria: q.submateria,
+          text: q.text,
+          options: q.options,
+          correct: q.correct,
+          selected: selected,
+          isCorrect: isCorrect,
+          explanation: q.explanation
+        };
+      });
 
-      saveRecord(currentBlock, score, questions.length);
+      const passed = score >= Math.ceil(total * 0.7);
+      saveRecord(currentBlock, score, total);
 
-      if (examType === 'banca' && currentBlock < 3) {
-        alert(`Bloco ${currentBlock} Concluído! Avançando para o Bloco ${currentBlock + 1}...`);
-        currentBlock++;
-        userAnswers = {};
-        currentQIndex = 0;
-        initExamSession();
+      if (examType === 'banca') {
+        bancaResults[currentBlock] = { score, total, passed };
+      }
+
+      const hasNextBlock = examType === 'banca' && currentBlock < 3;
+      lastReviewData = {
+        blockNumber: currentBlock,
+        examType: examType,
+        score: score,
+        total: total,
+        percent: total > 0 ? Math.round((score / total) * 100) : 0,
+        passed: passed,
+        hasNextBlock: hasNextBlock,
+        items: items
+      };
+
+      questions = [];
+      openBlockReview(lastReviewData);
+    }
+
+    function openBlockReview(data) {
+      currentReviewFilter = 'all';
+      currentSubmatterFilter = 'all';
+
+      document.getElementById('screenExam').classList.add('hidden');
+      document.getElementById('screenSetup').classList.add('hidden');
+      document.getElementById('screenDesempenho').classList.add('hidden');
+      document.getElementById('screenBlockReview').classList.remove('hidden');
+
+      if (data.examType === 'banca') {
+        document.getElementById('reviewBlockTag').innerText = `REVISÃO • BLOCO ${data.blockNumber} DE 3`;
+      } else if (data.examType === 'revisao_erros') {
+        document.getElementById('reviewBlockTag').innerText = `REVISÃO • ERROS DO BLOCO ${data.blockNumber}`;
       } else {
-        alert(`Simulado Finalizado! Sua pontuação: ${score}/20.`);
-        questions = [];
-        document.getElementById('screenExam').classList.add('hidden');
+        document.getElementById('reviewBlockTag').innerText = `REVISÃO • BLOCO INDIVIDUAL ${data.blockNumber}`;
+      }
+      document.getElementById('reviewBlockTitle').innerText = getBlockFullName(data.blockNumber);
+
+      document.getElementById('revScoreText').innerText = `${data.score}/${data.total}`;
+      document.getElementById('revPercentText').innerText = `${data.percent}%`;
+
+      const statusEl = document.getElementById('revStatusText');
+      statusEl.innerText = data.passed ? 'APROVADO (≥ 70%)' : 'REPROVADO (< 70%)';
+      statusEl.style.color = data.passed ? 'var(--success-green)' : 'var(--danger-red)';
+
+      const wrongCount = data.items.filter(item => !item.isCorrect).length;
+      const retryBtn = document.getElementById('btnRetryWrong');
+      retryBtn.classList.toggle('hidden', wrongCount === 0);
+      retryBtn.innerText = `🔁 Refazer Questões Erradas (${wrongCount})`;
+
+      const btnContinue = document.getElementById('btnContinueAfterReview');
+      btnContinue.innerText = data.hasNextBlock
+        ? `Avançar para o Bloco ${data.blockNumber + 1} ➔`
+        : 'Concluir Revisão e Voltar ao Início';
+
+      const strip = document.getElementById('bancaProgressContainer');
+      const finalBanner = document.getElementById('bancaFinalBanner');
+
+      if (data.examType === 'banca') {
+        strip.classList.remove('hidden');
+        strip.innerHTML = [1, 2, 3].map((bNum) => {
+          const res = bancaResults[bNum];
+          let statusLabel = 'Pendente';
+          let statusColor = 'var(--text-muted)';
+          if (res) {
+            statusLabel = `${res.score}/${res.total} • ${res.passed ? 'Aprovado' : 'Reprovado'}`;
+            statusColor = res.passed ? 'var(--success-green)' : 'var(--danger-red)';
+          }
+          return `
+            <div class="block-pill">
+              <div class="block-pill-title">Bloco ${bNum}</div>
+              <div class="block-pill-sub" style="color:${statusColor}; font-weight:700;">${statusLabel}</div>
+            </div>
+          `;
+        }).join('');
+
+        if (!data.hasNextBlock) {
+          const allThreeDone = [1, 2, 3].every(bNum => Boolean(bancaResults[bNum]));
+          const allThreePassed = allThreeDone && [1, 2, 3].every(bNum => bancaResults[bNum].passed);
+          finalBanner.classList.remove('hidden');
+          if (allThreePassed) {
+            finalBanner.style.borderColor = 'rgba(16, 185, 129, 0.45)';
+            finalBanner.style.color = '#6ee7b7';
+            finalBanner.innerHTML = '<strong>Balanço Final da Banca:</strong> Aprovado nos 3 blocos (≥ 70% em cada bloco individual).';
+          } else {
+            const failedBlocks = [1, 2, 3].filter(bNum => bancaResults[bNum] && !bancaResults[bNum].passed);
+            finalBanner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+            finalBanner.style.color = '#fca5a5';
+            finalBanner.innerHTML = `<strong>Balanço Final da Banca:</strong> Reprovado no critério individual por bloco (abaixo de 70% no Bloco ${failedBlocks.join(', ')}).`;
+          }
+        } else {
+          finalBanner.classList.add('hidden');
+          finalBanner.innerHTML = '';
+        }
+      } else {
+        strip.classList.add('hidden');
+        strip.innerHTML = '';
+        finalBanner.classList.add('hidden');
+        finalBanner.innerHTML = '';
+      }
+
+      populateSubmatterSelect(data.items);
+      updateFilterButtons();
+      renderReviewItems();
+    }
+
+    function populateSubmatterSelect(items) {
+      const select = document.getElementById('submatterFilterSelect');
+      const uniqueSubs = [...new Set(items.map(i => i.submateria))];
+      select.innerHTML = `<option value="all">Todas as submatérias</option>` +
+        uniqueSubs.map(sub => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`).join('');
+      select.value = 'all';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function setReviewFilter(filter) {
+      currentReviewFilter = filter;
+      updateFilterButtons();
+      renderReviewItems();
+    }
+
+    function setSubmatterFilter(sub) {
+      currentSubmatterFilter = sub;
+      renderReviewItems();
+    }
+
+    function updateFilterButtons() {
+      document.getElementById('filterAll').classList.toggle('active', currentReviewFilter === 'all');
+      document.getElementById('filterWrong').classList.toggle('active', currentReviewFilter === 'wrong');
+      document.getElementById('filterCorrect').classList.toggle('active', currentReviewFilter === 'correct');
+    }
+
+    function renderReviewItems() {
+      const listEl = document.getElementById('reviewQuestionsList');
+      if (!lastReviewData) return;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const filtered = lastReviewData.items.filter((item) => {
+        const matchesStatus =
+          currentReviewFilter === 'all' ||
+          (currentReviewFilter === 'wrong' && !item.isCorrect) ||
+          (currentReviewFilter === 'correct' && item.isCorrect);
+
+        const matchesSub =
+          currentSubmatterFilter === 'all' || item.submateria === currentSubmatterFilter;
+
+        return matchesStatus && matchesSub;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="padding: 1.25rem; text-align: center; color: var(--text-muted); background: var(--input-bg); border-radius: 8px;">Nenhuma questão encontrada para os filtros selecionados.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item) => {
+        const userAnswerLabel = item.selected !== undefined
+          ? `${letters[item.selected]}) ${item.options[item.selected]}`
+          : 'Não respondida';
+        const correctAnswerLabel = `${letters[item.correct]}) ${item.options[item.correct]}`;
+
+        return `
+          <div class="review-item ${item.isCorrect ? 'is-correct' : 'is-wrong'}">
+            <div class="review-item-head">
+              <span style="color: var(--text-muted);">QUESTÃO ${item.number} • ${escapeHtml(item.submateria)}</span>
+              <span class="${item.isCorrect ? 'status-badge-ok' : 'status-badge-err'}">
+                ${item.isCorrect ? '✔ Correta' : '✖ Incorreta'}
+              </span>
+            </div>
+            <div class="review-q-text">${escapeHtml(item.text)}</div>
+            <div class="review-answers">
+              Sua resposta: <strong>${escapeHtml(userAnswerLabel)}</strong> &nbsp;|&nbsp;
+              Gabarito: <strong style="color: var(--success-green);">${escapeHtml(correctAnswerLabel)}</strong>
+            </div>
+            <div class="review-explanation">
+              <strong>Comentário:</strong> ${escapeHtml(item.explanation)}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function continueFromReview() {
+      if (!lastReviewData) return;
+
+      if (lastReviewData.hasNextBlock) {
+        const nextBlock = lastReviewData.blockNumber + 1;
+        lastReviewData = null;
+        currentBlock = nextBlock;
+        initExamSession(20);
+      } else {
+        lastReviewData = null;
+        document.getElementById('screenBlockReview').classList.add('hidden');
         document.getElementById('screenSetup').classList.remove('hidden');
+        loadDashboard();
       }
     }
 
     function saveRecord(bNum, score, total) {
-      const history = JSON.parse(localStorage.getItem('anac_history') || '[]');
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+      let label = `Bloco Individual ${bNum}`;
+      if (examType === 'banca') label = `Banca Completa (Bloco ${bNum})`;
+      if (examType === 'revisao_erros') label = `Refazer Erros (Bloco ${bNum})`;
+
       history.push({
         date: new Date().toLocaleString('pt-BR'),
-        type: examType === 'banca' ? `Banca Completa (Bloco ${bNum})` : `Bloco Individual ${bNum}`,
+        type: label,
         score: `${score}/${total}`,
-        passed: score >= 14
+        passed: score >= Math.ceil(total * 0.7)
       });
-      localStorage.setItem('anac_history', JSON.stringify(history));
+      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history));
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(STORAGE_KEYS.history);
+      loadDashboard();
     }
 
     function loadDashboard() {
-      const history = JSON.parse(localStorage.getItem('anac_history') || '[]');
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
       document.getElementById('dashTotalExams').innerText = history.length;
       document.getElementById('dashPassCount').innerText = history.filter(h => h.passed).length;
 
       if (history.length > 0) {
-        const totalScore = history.reduce((acc, h) => acc + parseInt(h.score.split('/')[0]), 0);
-        document.getElementById('dashAvgScore').innerText = `${Math.round((totalScore / (history.length * 20)) * 100)}%`;
+        const totalScore = history.reduce((acc, h) => acc + parseInt(h.score.split('/')[0], 10), 0);
+        const totalQuestions = history.reduce((acc, h) => acc + parseInt(h.score.split('/')[1], 10), 0);
+        document.getElementById('dashAvgScore').innerText = `${Math.round((totalScore / totalQuestions) * 100)}%`;
       } else {
         document.getElementById('dashAvgScore').innerText = '0%';
       }
 
       const tbody = document.getElementById('dashHistoryBody');
       tbody.innerHTML = '';
+
+      if (history.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="padding: 1rem; color: var(--text-muted); text-align: center;">Nenhuma tentativa registrada ainda.</td></tr>`;
+        return;
+      }
+
       history.slice().reverse().forEach(h => {
         const tr = document.createElement('tr');
         tr.style.borderBottom = '1px solid var(--card-border)';
         tr.innerHTML = `
-          <td style="padding:0.6rem;">${h.date}</td>
-          <td style="padding:0.6rem;">${h.type}</td>
-          <td style="padding:0.6rem;">${h.score}</td>
+          <td style="padding:0.6rem;">${escapeHtml(h.date)}</td>
+          <td style="padding:0.6rem;">${escapeHtml(h.type)}</td>
+          <td style="padding:0.6rem;">${escapeHtml(h.score)}</td>
           <td style="padding:0.6rem; font-weight:bold; color:${h.passed ? 'var(--success-green)' : 'var(--danger-red)'};">
-            ${h.passed ? 'Aprovado' : 'Reprovado'}
+            ${h.passed ? 'APROVADO' : 'REPROVADO'}
           </td>
         `;
         tbody.appendChild(tr);
@@ -634,6 +1158,29 @@
       if (num === 2) return "Bloco 2: Regulamentação da Aviação Civil & SGSO";
       return "Bloco 3: Práticas de Manutenção, Materiais & Ferramentas";
     }
+
+    document.addEventListener('keydown', function(event) {
+      const examVisible = !document.getElementById('screenExam').classList.contains('hidden');
+      if (!examVisible || questions.length === 0) return;
+
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+
+      const key = event.key.toUpperCase();
+      if (key === 'ARROWLEFT') {
+        prevQuestion();
+      } else if (key === 'ARROWRIGHT') {
+        nextQuestion();
+      } else if (key === 'A' || key === '1') {
+        selectOption(0);
+      } else if (key === 'B' || key === '2') {
+        selectOption(1);
+      } else if (key === 'C' || key === '3') {
+        selectOption(2);
+      } else if (key === 'D' || key === '4') {
+        selectOption(3);
+      }
+    });
   </script>
 </body>
 </html>
